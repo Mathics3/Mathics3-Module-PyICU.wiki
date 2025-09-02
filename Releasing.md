@@ -66,25 +66,25 @@ Todo: turn this into a script in `admin-tools`
         $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-PyICU.git#egg=mathics3_module_pyicu
         $ pip show mathics3_module_pyicu
 	$ mathics
-	In[1]:= LoadModule["pymathics.language"]
-	Out[1]= "pymathics.language"
+        In[1]:= LoadModule["pymathics.language"]
+        Out[1]= "pymathics.language"
 
-	In[2]:= Alphabet["es"]
-	In[3]:= Alphabet["Ukrainian"]
+        In[2]:= Alphabet["es"]
+        In[3]:= Alphabet["Ukrainian"]
 
         $ pip uninstall mathics3_module_pyicu
         $ popd
 
 # Make packages, check, and tag
 
-    $ make dist
-    $ twine check dist/mathics3_module_pyicu-$__version__*
+        $ make dist
+        $ twine check dist/mathics3_module_pyicu-$__version__*
 
 # Release on GitHub
 
 Goto https://github.com/Mathics3/Mathics3-Module-PyICU/releases/new
 
-Set version, copy in `CHANGES.rst` item, upload binaries.
+Set version, copy in `NEWS.md` item, upload binaries.
 
 Now check the *tagged* release. (Checking the untagged release was previously done.)
 
@@ -104,7 +104,7 @@ Check on https://pypi.org/project/Mathics3-Module-PyICU/
 
 # Push and Pull tags:
 
-    $ git pull --tags
+        $ git pull --tags
 
 # Move dist files to uploaded
 
