@@ -52,20 +52,22 @@ If the diff looks like it captures the corrections:
 
 Update `NEWS.md` from `ChangeLog`. Then:
 
-    $ emacs CHANGES.rst
-    $ git commit --amend .
-    $ git push   # get CI testing going early
-
+```
+       $ emacs CHANGES.rst
+       $ git commit --amend .
+       $ git push   # get CI testing going early
+``1
 
 # Check package from GitHub.
 
 Todo: turn this into a script in `admin-tools`
 
+```
         $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
         $ pyenv local 3.12.6  # or some other non-current version
         $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-PyICU.git#egg=mathics3_module_pyicu
         $ pip show mathics3_module_pyicu
-	$ mathics
+        $ mathics
         In[1]:= LoadModule["pymathics.language"]
         Out[1]= "pymathics.language"
 
@@ -74,6 +76,7 @@ Todo: turn this into a script in `admin-tools`
 
         $ pip uninstall mathics3_module_pyicu
         $ popd
+```
 
 # Make packages, check, and tag
 
@@ -90,15 +93,18 @@ Now check the *tagged* release. (Checking the untagged release was previously do
 
 Todo: turn this into a script in `admin-tools`
 
+```
         $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest
         $ pushd /tmp/gittest
-        $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-PyICU.git$__version__#egg=mathics3_module_pyicu
+        $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-PyICU.git@$__version__#egg=mathics3_module_pyicu
         $ pip uninstall mathics3_module_pyicu
         $ popd
-
+```
 # Get on PyPI
 
+```
         $ twine upload --verbose dist/mathics3_pyicue-${__version__}*
+```	
 
 Check on https://pypi.org/project/Mathics3-Module-PyICU/
 
