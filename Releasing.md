@@ -63,7 +63,7 @@ Todo: turn this into a script in `admin-tools`
 
         $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
         $ pyenv local 3.12.6  # or some other non-current version
-        $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-PyICU.git#egg=mathics3_PyICU
+        $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-PyICU.git#egg=mathics3_module_pyicu
         $ pip show mathics3_module_pyicu
 	$ mathics
 	In[1]:= LoadModule["pymathics.language"]
@@ -78,7 +78,7 @@ Todo: turn this into a script in `admin-tools`
 # Make packages, check, and tag
 
     $ make dist
-    $ twine check dist/mathics3_PyICU-$__version__*
+    $ twine check dist/mathics3_module_pyicu-$__version__*
 
 # Release on GitHub
 
@@ -92,7 +92,7 @@ Todo: turn this into a script in `admin-tools`
 
         $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest
         $ pushd /tmp/gittest
-        $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-PyICU.git$__version__#egg=mathics3_PyICU
+        $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-PyICU.git$__version__#egg=mathics3_module_pyicu
         $ pip uninstall mathics3_module_pyicu
         $ popd
 
