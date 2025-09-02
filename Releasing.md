@@ -56,9 +56,9 @@ Update `NEWS.md` from `ChangeLog`. Then:
        $ emacs CHANGES.rst
        $ git commit --amend .
        $ git push   # get CI testing going early
-``1
+```
 
-# Check package from GitHub.
+# Check the package from GitHub.
 
 Todo: turn this into a script in `admin-tools`
 
@@ -80,8 +80,10 @@ Todo: turn this into a script in `admin-tools`
 
 # Make packages, check, and tag
 
+```
         $ make dist
         $ twine check dist/mathics3_module_pyicu-$__version__*
+```	
 
 # Release on GitHub
 
