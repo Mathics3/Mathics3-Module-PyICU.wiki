@@ -105,7 +105,7 @@ Todo: turn this into a script in `admin-tools`
 # Get on PyPI
 
 ```
-        $ twine upload --verbose dist/mathics3_module_pyicue-${__version__}*
+        $ twine upload --verbose dist/mathics3_module_pyicu-${__version__}*
 ```	
 
 Check on https://pypi.org/project/Mathics3-Module-PyICU/
