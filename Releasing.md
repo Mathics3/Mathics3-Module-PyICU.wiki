@@ -105,7 +105,7 @@ Todo: turn this into a script in `admin-tools`
 # Get on PyPI
 
 ```
-        $ twine upload --verbose dist/mathics3_pyicue-${__version__}*
+        $ twine upload --verbose dist/mathics3_module_pyicue-${__version__}*
 ```	
 
 Check on https://pypi.org/project/Mathics3-Module-PyICU/
@@ -116,7 +116,7 @@ Check on https://pypi.org/project/Mathics3-Module-PyICU/
 
 # Move dist files to uploaded
 
-        $ mv -v dist/pymathics/language-${__version__}* dist/uploaded
+        $ mv -v dist/mathics3_module/pyicu-${__version__}* dist/uploaded
 
 # Bump version
 
