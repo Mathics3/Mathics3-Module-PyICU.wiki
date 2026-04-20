@@ -21,44 +21,50 @@
 
 If we are tracking an API change, check `.github/workflows` to see if we can use PyPI packages instead of GitHub repositories.
 
-# Change version in version.py
 
-    $ emacs pymathics/language/version.py
-    $ source pymathics/language/version.py
-    $ echo $__version__
-    $ git commit -m"Get ready for release $__version__" .
+# Change version in Mathics3-Module-PyICU/version.py
+
+update `__version__` in `pymathics/icu/version.py`
+
+```shell
+$ source pymathics/icu/version.py # to set in POSIX shell
+$ echo $__version__
+```
+
+# Make release branch:
+
+```shell
+$ git checkout -b release-$__version__
+$ git commit -m"Get ready for release $__version__" .
+```
+
+# Check that Mathics3 isn't broken with this code:
+
+```shell
+$ make check
+```
+
+# Update Changes
+
+```shell
+$ make ChangeLog
+$ codespell ChangeLog
+```
+
+If there are errors, fix the errors and:
 
 
-# Update ChangeLog:
-
-    $ make ChangeLog
-    $ codespell ChangeLog
-
-If ChangeLog has spelling typos, make the corrections and:
-
-    $ cp ChangeLog ChangeLog-spell-corrected
+    $ mv -v ChangeLog.spell-corrected
     $ mv -v ChangeLog.orig ChangeLog
     $ diff -u ChangeLog ChangeLog.spell-corrected > ChangeLog-spell-corrected.diff
-    $ codespell ChangeLog
-    $ make ChangeLog
-    $ diff -u ChangeLog ChangeLog-spell-corrected
 
-If the diff looks like it captures the corrections:
+# Update `NEWS.md` from `ChangeLog`
 
-    $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
+    $ make check
+    $ git commit --amend .
+    $ git push   # get CI testing going early
 
-
-#  Update `NEWS.md` from `ChangeLog`.
-
-Update `NEWS.md` from `ChangeLog`. Then:
-
-```
-       $ emacs CHANGES.rst
-       $ git commit --amend .
-       $ git push   # get CI testing going early
-```
-
-# Check the package from GitHub.
+# Check the package from GitHub and then .
 
 Todo: turn this into a script in `admin-tools`
 
@@ -67,13 +73,14 @@ Todo: turn this into a script in `admin-tools`
         $ pyenv local 3.12.6  # or some other non-current version
         $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-PyICU.git#egg=mathics3_module_pyicu
         $ pip show mathics3_module_pyicu
-        $ mathics
-        In[1]:= LoadModule["pymathics.language"]
-        Out[1]= "pymathics.language"
-
-        In[2]:= Alphabet["es"]
-        In[3]:= Alphabet["Ukrainian"]
-
+        $ mathics3
+        In[1]:= $Language="German"
+        Out[1]= "German"
+        In[2]:= Alphabet[]
+        Out[2]= {a, ä, b, c, d, e, f, g, h, i, j, k, l, m, n, o, ö, p, q, r, s, ß, t, u, ü, v, w, x, y, z}
+        In[3]:= AlphabeticOrder["Papá", "Papagayo", "Spanish"]
+        Out[3]= 1
+		Exit[]
         $ pip uninstall mathics3_module_pyicu
         $ popd
 ```
@@ -81,9 +88,18 @@ Todo: turn this into a script in `admin-tools`
 # Make packages, check, and tag
 
 ```
-        $ make dist
+        $ ./admin-tools/make-dist.sh
         $ twine check dist/mathics3_module_pyicu-$__version__*
-```	
+        $ tar -tf dist/mathics3_module_pyicu-${__version__}.tar.gz
+
+```
+
+Try out the tar or the wheel in a separate Python version
+
+    $ cd dist
+    $ pyenv local *not_currenv_python*
+	$ pip install mathics3_module_pyicu-${__version__}-py3-none-any.whl
+	$ cd ..
 
 # Release on GitHub
 
@@ -106,7 +122,7 @@ Todo: turn this into a script in `admin-tools`
 
 ```
         $ twine upload --verbose dist/mathics3_module_pyicu-${__version__}*
-```	
+```
 
 Check on https://pypi.org/project/Mathics3-Module-PyICU/
 
