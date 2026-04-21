@@ -2,10 +2,12 @@
 **Table of Contents**
 
 - [Get latest sources:](#get-latest-sources)
-- [Change version in version.py](#change-version-in-versionpy)
-- [Update ChangeLog:](#update-changelog)
-- [Update `NEWS.md` from `ChangeLog`.](#update-newsmd-from-changelog)
-- [Check package from GitHub.](#check-package-from-github)
+- [Change version in Mathics3-Module-PyICU/version.py](#change-version-in-mathics3-module-pyicuversionpy)
+- [Make release branch:](#make-release-branch)
+- [Check that Mathics3 isn't broken with this code:](#check-that-mathics3-isnt-broken-with-this-code)
+- [Update Changes](#update-changes)
+- [Update `NEWS.md` from `ChangeLog`](#update-newsmd-from-changelog)
+- [Check the package from GitHub and then .](#check-the-package-from-github-and-then-)
 - [Make packages, check, and tag](#make-packages-check-and-tag)
 - [Release on GitHub](#release-on-github)
 - [Get on PyPI](#get-on-pypi)
